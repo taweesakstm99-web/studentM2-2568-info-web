@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ข้อมูลสารสนเทศนักเรียน ม.2 - โรงเรียนแม่ตะละวิทยา</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for Thai characters -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* Apply Sarabun font to the entire page */
+        body {
+            font-family: 'Sarabun', sans-serif;
+        }
+        /* Custom style for disabled button */
+        .disabled-btn {
+            background-color: #9ca3af; /* gray-400 */
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4">
+
+    <div class="w-full max-w-4xl bg-white rounded-2xl shadow-xl p-6 md:p-10 mx-auto">
+        <!-- Header Section -->
+        <header class="text-center border-b-2 border-blue-600 pb-6 mb-6">
+            <h1 class="text-2xl md:text-3xl font-bold text-blue-800">ข้อมูลสารสนเทศนักเรียนชั้นมัธยมศึกษาปีที่ 2</h1>
+            <h2 class="text-lg md:text-xl text-gray-600 mt-2">ปีการศึกษา 2568 โรงเรียนแม่ตะละวิทยา สพป.เชียงราย 2</h2>
+        </header>
+
+        <!-- Student Selector Dropdown -->
+        <div class="mb-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <label for="student-dropdown" class="font-semibold text-gray-700">เลือกนักเรียน:</label>
+            <select id="student-dropdown" class="w-full sm:w-auto max-w-xs p-2 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"></select>
+        </div>
+
+        <!-- Student Information Card -->
+        <main id="student-card" class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-10 bg-gradient-to-br from-blue-50 to-indigo-100 p-6 rounded-xl border border-gray-200">
+            <!-- Student Photo -->
+            <div class="flex justify-center items-center md:col-span-1">
+                <img id="student-image" src="https://placehold.co/200x200/E2E8F0/4A5568?text=รูปนักเรียน" alt="รูปนักเรียน" class="w-48 h-48 rounded-full object-cover border-4 border-white shadow-lg">
+            </div>
+
+            <!-- Student Details -->
+            <div class="md:col-span-2 space-y-4">
+                <!-- Basic Info -->
+                <div>
+                    <h3 id="student-name" class="text-2xl lg:text-3xl font-bold text-gray-800">ชื่อ - นามสกุล</h3>
+                    <p class="text-sm text-gray-500">เลขประจำตัวนักเรียน: <span id="student-id" class="font-medium"></span></p>
+                     <p class="text-sm text-gray-500">เลขประจำตัวประชาชน: <span id="student-national-id" class="font-medium"></span></p>
+                </div>
+                
+                <!-- Personal Details -->
+                <div class="border-t border-gray-300 pt-4">
+                    <h4 class="text-lg font-semibold text-gray-800 mb-2">ข้อมูลส่วนตัว</h4>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-x-4 gap-y-2 text-sm text-gray-700">
+                        <p><strong>วันเกิด:</strong> <span id="student-dob"></span></p>
+                        <p><strong>อายุ:</strong> <span id="student-age"></span> ปี</p>
+                        <p><strong>น้ำหนัก:</strong> <span id="student-weight"></span> กก.</p>
+                        <p><strong>ส่วนสูง:</strong> <span id="student-height"></span> ซม.</p>
+                        <p><strong>กลุ่มเลือด:</strong> <span id="student-blood-group"></span></p>
+                        <p><strong>ศาสนา:</strong> <span id="student-religion"></span></p>
+                        <p><strong>เชื้อชาติ:</strong> <span id="student-ethnicity"></span></p>
+                        <p><strong>สัญชาติ:</strong> <span id="student-nationality"></span></p>
+                    </div>
+                </div>
+
+                <!-- Family Information -->
+                <div class="border-t border-gray-300 pt-4 space-y-3 text-sm">
+                    <h4 class="text-lg font-semibold text-gray-800">ข้อมูลครอบครัว</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div>
+                            <p class="font-semibold text-gray-800 underline">ผู้ปกครอง</p>
+                            <p class="text-gray-700"><strong>ชื่อ:</strong> <span id="guardian-name"></span></p>
+                            <p class="text-gray-700"><strong>ความเกี่ยวข้อง:</strong> <span id="guardian-relation"></span></p>
+                            <p class="text-gray-700"><strong>อาชีพ:</strong> <span id="guardian-job"></span></p>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-gray-800 underline">บิดา</p>
+                            <p class="text-gray-700"><strong>ชื่อ:</strong> <span id="father-name"></span></p>
+                            <p class="text-gray-700"><strong>อาชีพ:</strong> <span id="father-job"></span></p>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-gray-800 underline">มารดา</p>
+                            <p class="text-gray-700"><strong>ชื่อ:</strong> <span id="mother-name"></span></p>
+                            <p class="text-gray-700"><strong>อาชีพ:</strong> <span id="mother-job"></span></p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Address & Status -->
+                <div class="border-t border-gray-300 pt-4 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                    <div>
+                        <h4 class="text-lg font-semibold text-gray-800">ที่อยู่</h4>
+                        <p id="student-address" class="text-gray-700"></p>
+                    </div>
+                     <div>
+                        <h4 class="text-lg font-semibold text-gray-800">ความด้อยโอกาส</h4>
+                        <p id="student-disadvantage" class="text-gray-700 font-medium"></p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Navigation Buttons -->
+        <nav class="flex justify-between mt-8">
+            <button id="prev-btn" class="px-6 py-3 bg-blue-600 text-white font-bold rounded-lg shadow-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-transform transform hover:scale-105 disabled:bg-gray-400 disabled:cursor-not-allowed">
+                ย้อนกลับ
+            </button>
+            <button id="next-btn" class="px-6 py-3 bg-blue-600 text-white font-bold rounded-lg shadow-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-transform transform hover:scale-105 disabled:bg-gray-400 disabled:cursor-not-allowed">
+                ถัดไป
+            </button>
+        </nav>
+
+        <!-- Footer -->
+        <footer class="text-center text-gray-500 text-sm mt-10 pt-6 border-t border-gray-200">
+            <p>© โรงเรียนแม่ตะละวิทยา สพป.เชียงราย 2</p>
+        </footer>
+    </div>
+
+    <script>
+        // Student data parsed from the provided CSV file, now with all columns.
+        const studentData = [
+            { "id": 952, "nationalId": "1578000054501", "prefix": "เด็กชาย", "firstName": "วิกร", "lastName": "แซ่เฮ่อ", "dob": "18/10/2553", "age": 15, "weight": 45.7, "height": 153, "bloodGroup": "-", "religion": "พุทธ", "ethnicity": "อื่นๆ", "nationality": "ไทย", "address": { "no": "10", "moo": 7, "tambon": "สันสลี", "amphoe": "เวียงป่าเป้า", "changwat": "เชียงราย" }, "guardian": { "name": "หน่า แซ่เฮ้อ", "job": "เกษตรกรรม", "relation": "บิดา" }, "father": { "name": "หน่า แซ่เฮ้อ", "job": "เกษตรกรรม" }, "mother": { "name": "เซ็ง แซ่วื่อ", "job": "เกษตรกรรม" }, "disadvantage": "เด็กยากจน", "image": "images/952.jpg" },
+            { "id": 956, "nationalId": "1578000053172", "prefix": "เด็กชาย", "firstName": "วุฒิกร", "lastName": "แซ่เฮ้อ", "dob": "12/06/2553", "age": 15, "weight": 41.4, "height": 159, "bloodGroup": "-", "religion": "พุทธ", "ethnicity": "อื่นๆ", "nationality": "ไทย", "address": { "no": "21", "moo": 7, "tambon": "สันสลี", "amphoe": "เวียงป่าเป้า", "changwat": "เชียงราย" }, "guardian": { "name": "ชัยวัฒน์ แซ่เฮ้อ", "job": "-", "relation": "บิดา" }, "father": { "name": "ชัยวัฒน์ แซ่เฮ้อ", "job": "-" }, "mother": { "name": "ดาว แซ่เฮ้อ", "job": "-" }, "disadvantage": "เด็กยากจน", "image": "images/956.jpg" },
+            { "id": 957, "nationalId": "1578000054578", "prefix": "เด็กชาย", "firstName": "สุเชาว์", "lastName": "แซ่มั่ว", "dob": "25/10/2553", "age": 15, "weight": 45.8, "height": 157, "bloodGroup": "-", "religion": "พุทธ", "ethnicity": "อื่นๆ", "nationality": "ไทย", "address": { "no": "52", "moo": 7, "tambon": "สันสลี", "amphoe": "เวียงป่าเป้า", "changwat": "เชียงราย" }, "guardian": { "name": "ป้าลา แซ่ว่าง", "job": "เกษตรกรรม", "relation": "มารดา" }, "father": { "name": "เล้ง แซ่มั่ว", "job": "เกษตรกรรม" }, "mother": { "name": "ป้าลา แซ่ว่าง", "job": "เกษตรกรรม" }, "disadvantage": "เด็กยากจน", "image": "images/957.jpg" },
+            { "id": 959, "nationalId": "1959800261079", "prefix": "เด็กชาย", "firstName": "ธีรภัทร", "lastName": "แซ่เท่า", "dob": "18/12/2553", "age": 15, "weight": 50.8, "height": 160, "bloodGroup": "-", "religion": "พุทธ", "ethnicity": "อื่นๆ", "nationality": "ไทย", "address": { "no": "138", "moo": 7, "tambon": "ปอ", "amphoe": "เวียงแก่น", "changwat": "เชียงราย" }, "guardian": { "name": "พัชรีพร แซ่เฮ่อ", "job": "เกษตรกรรม", "relation": "มารดา" }, "father": { "name": "ปกรณ์ แซ่เท่า", "job": "เกษตรกรรม" }, "mother": { "name": "พัชรีพร แซ่เฮ่อ", "job": "เกษตรกรรม" }, "disadvantage": "เด็กยากจน", "image": "images/959.jpg" },
+            { "id": 981, "nationalId": "1578000057151", "prefix": "เด็กชาย", "firstName": "ปภาวิน", "lastName": "แซ่มั่ว", "dob": "20/07/2554", "age": 14, "weight": 47.2, "height": 165, "bloodGroup": "-", "religion": "พุทธ", "ethnicity": "ไทย", "nationality": "ไทย", "address": { "no": "191", "moo": 7, "tambon": "สันสลี", "amphoe": "เวียงป่าเป้า", "changwat": "เชียงราย" }, "guardian": { "name": "จงกล แซ่ย้า", "job": "รับจ้าง", "relation": "มารดา" }, "father": { "name": "กฤษดา สิริมนพร", "job": "รับจ้าง" }, "mother": { "name": "จงกล แซ่ย้า", "job": "รับจ้าง" }, "disadvantage": "เด็กยากจน", "image": "images/981.jpg" },
+            { "id": 971, "nationalId": "1579901461794", "prefix": "เด็กหญิง", "firstName": "กชามาด", "lastName": "ลาพิตร", "dob": "26/04/2554", "age": 14, "weight": 56.4, "height": 161, "bloodGroup": "-", "religion": "พุทธ", "ethnicity": "ไทย", "nationality": "ไทย", "address": { "no": "137", "moo": 7, "tambon": "สันสลี", "amphoe": "เวียงป่าเป้า", "changwat": "เชียงราย" }, "guardian": { "name": "รัตนา ลาพิตร", "job": "เกษตรกรรม", "relation": "มารดา" }, "father": { "name": "อาโซะ อายิกุ", "job": "เกษตรกรรม" }, "mother": { "name": "รัตนา ลาพิตร", "job": "เกษตรกรรม" }, "disadvantage": "เด็กยากจน", "image": "images/971.jpg" },
+            { "id": 984, "nationalId": "1509966850558", "prefix": "เด็กหญิง", "firstName": "ชนัญชิดา", "lastName": "ฟ้ายิ่งเจริญ", "dob": "15/07/2554", "age": 14, "weight": 54.6, "height": 148, "bloodGroup": "-", "religion": "พุทธ", "ethnicity": "อื่นๆ", "nationality": "ไทย", "address": { "no": "243", "moo": 7, "tambon": "สันสลี", "amphoe": "เวียงป่าเป้า", "changwat": "เชียงราย" }, "guardian": { "name": "สมศักดิ์ ฟ้ายิ่งเจริญ", "job": "รับราชการ", "relation": "บิดา" }, "father": { "name": "สมศักดิ์ ฟ้ายิ่งเจริญ", "job": "รับราชการ" }, "mother": { "name": "นวลจันทร์ ฟ้ายิ่งเจริญ", "job": "รับจ้าง" }, "disadvantage": "-", "image": "images/984.jpg" },
+            { "id": 1130, "nationalId": "1571300119091", "prefix": "เด็กหญิง", "firstName": "ปานชีวา", "lastName": "แซ่เฮ้อ", "dob": "30/05/2554", "age": 14, "weight": 40.9, "height": 142, "bloodGroup": "-", "religion": "พุทธ", "ethnicity": "อื่นๆ", "nationality": "ไทย", "address": { "no": "156", "moo": 7, "tambon": "สันสลี", "amphoe": "เวียงป่าเป้า", "changwat": "เชียงราย" }, "guardian": { "name": "อาทิตย์ แซ่เฮ้อ", "job": "รับจ้าง", "relation": "บิดา" }, "father": { "name": "อาทิตย์ แซ่เฮ้อ", "job": "รับจ้าง" }, "mother": { "name": "จินตนา แซ่ท้อ", "job": "รับจ้าง" }, "disadvantage": "เด็กยากจน", "image": "images/1130.jpg" },
+            { "id": 1154, "nationalId": "1571100201762", "prefix": "เด็กหญิง", "firstName": "สุนิสา", "lastName": "วรโชติวนาไพร", "dob": "22/10/2554", "age": 14, "weight": 39.1, "height": 150, "bloodGroup": "-", "religion": "พุทธ", "ethnicity": "อื่นๆ", "nationality": "ไทย", "address": { "no": "111", "moo": 7, "tambon": "สันสลี", "amphoe": "เวียงป่าเป้า", "changwat": "เชียงราย" }, "guardian": { "name": "มัลลิกา แซ่เฮ้อ", "job": "รับจ้าง", "relation": "มารดา" }, "father": { "name": "ต้อง วรโชติวนาไพร", "job": "รับจ้าง" }, "mother": { "name": "มัลลิกา แซ่เฮ้อ", "job": "รับจ้าง" }, "disadvantage": "เด็กยากจน", "image": "images/1154.jpg" }
+        ];
+
+        let currentIndex = 0;
+
+        // Get DOM elements
+        const studentImageEl = document.getElementById('student-image');
+        const studentNameEl = document.getElementById('student-name');
+        const studentIdEl = document.getElementById('student-id');
+        const studentNationalIdEl = document.getElementById('student-national-id');
+        const studentDobEl = document.getElementById('student-dob');
+        const studentAgeEl = document.getElementById('student-age');
+        const studentWeightEl = document.getElementById('student-weight');
+        const studentHeightEl = document.getElementById('student-height');
+        const studentBloodGroupEl = document.getElementById('student-blood-group');
+        const studentReligionEl = document.getElementById('student-religion');
+        const studentEthnicityEl = document.getElementById('student-ethnicity');
+        const studentNationalityEl = document.getElementById('student-nationality');
+        const guardianNameEl = document.getElementById('guardian-name');
+        const guardianRelationEl = document.getElementById('guardian-relation');
+        const guardianJobEl = document.getElementById('guardian-job');
+        const fatherNameEl = document.getElementById('father-name');
+        const fatherJobEl = document.getElementById('father-job');
+        const motherNameEl = document.getElementById('mother-name');
+        const motherJobEl = document.getElementById('mother-job');
+        const studentAddressEl = document.getElementById('student-address');
+        const studentDisadvantageEl = document.getElementById('student-disadvantage');
+        const studentDropdown = document.getElementById('student-dropdown');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+
+        // Function to display student data
+        function displayStudent(index) {
+            const student = studentData[index];
+            const fullName = `${student.prefix} ${student.firstName} ${student.lastName}`;
+            const fullAddress = `บ้านเลขที่ ${student.address.no} หมู่ ${student.address.moo} ต.${student.address.tambon} อ.${student.address.amphoe} จ.${student.address.changwat}`;
+
+            // Update text content
+            studentNameEl.textContent = fullName;
+            studentIdEl.textContent = student.id;
+            studentNationalIdEl.textContent = student.nationalId;
+            studentDobEl.textContent = student.dob;
+            studentAgeEl.textContent = student.age;
+            studentWeightEl.textContent = student.weight;
+            studentHeightEl.textContent = student.height;
+            studentBloodGroupEl.textContent = student.bloodGroup;
+            studentReligionEl.textContent = student.religion;
+            studentEthnicityEl.textContent = student.ethnicity;
+            studentNationalityEl.textContent = student.nationality;
+            guardianNameEl.textContent = student.guardian.name;
+            guardianRelationEl.textContent = student.guardian.relation;
+            guardianJobEl.textContent = student.guardian.job;
+            fatherNameEl.textContent = student.father.name;
+            fatherJobEl.textContent = student.father.job;
+            motherNameEl.textContent = student.mother.name;
+            motherJobEl.textContent = student.mother.job;
+            studentAddressEl.textContent = fullAddress;
+            studentDisadvantageEl.textContent = student.disadvantage;
+            
+            // Update image (use placeholder if no image URL is available)
+            studentImageEl.src = student.image || `https://placehold.co/200x200/E2E8F0/4A5568?text=${encodeURIComponent(student.firstName)}`;
+            studentImageEl.alt = `รูปของ ${fullName}`;
+
+
+            // Update dropdown selection
+            studentDropdown.value = index;
+            
+            // Update button states
+            updateButtonState();
+        }
+        
+        // Function to update the disabled state of buttons
+        function updateButtonState() {
+            prevBtn.disabled = (currentIndex === 0);
+            nextBtn.disabled = (currentIndex === studentData.length - 1);
+        }
+
+        // Function to populate the dropdown menu
+        function populateDropdown() {
+            studentData.forEach((student, index) => {
+                const option = document.createElement('option');
+                option.value = index;
+                option.textContent = `${student.prefix} ${student.firstName} ${student.lastName}`;
+                studentDropdown.appendChild(option);
+            });
+        }
+
+        // Event Listeners for buttons and dropdown
+        nextBtn.addEventListener('click', () => {
+            if (currentIndex < studentData.length - 1) {
+                currentIndex++;
+                displayStudent(currentIndex);
+            }
+        });
+
+        prevBtn.addEventListener('click', () => {
+            if (currentIndex > 0) {
+                currentIndex--;
+                displayStudent(currentIndex);
+            }
+        });
+
+        studentDropdown.addEventListener('change', (event) => {
+            currentIndex = parseInt(event.target.value);
+            displayStudent(currentIndex);
+        });
+
+        // Initial setup
+        document.addEventListener('DOMContentLoaded', () => {
+            populateDropdown();
+            displayStudent(currentIndex);
+        });
+    </script>
+</body>
+</html>
+
+
